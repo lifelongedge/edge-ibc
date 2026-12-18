@@ -1,5 +1,14 @@
 # edge-ibc changes from upstream IBC
 
+## 3.24.2-le.2 (2026-12-18)
+
+- **`StartIBC.bat` runs PowerShell with `-NoProfile -NonInteractive`** for its operating-system banner line
+  (`Get-CimInstance Win32_OperatingSystem`). Upstream's call loaded the user's PowerShell profile, so a
+  customer's own `Microsoft.PowerShell_profile.ps1` ran inside the Gateway start chain at every book start;
+  on sgwin (2026-12-18) Bitdefender's heuristic engine flagged that profile (`Heur.BZC.PZQ.Boxter`) five seconds
+  into a start from Edge S2 Desktop and held it. The other two PowerShell calls (`DisplayBannerAndLaunch.bat`,
+  `getExtraJavaOptions.ps1`) already carried `-NoProfile`. No Java change; the jar is rebuilt for the version string.
+
 ## 3.24.2-le.1 (2026-11-10)
 
 From upstream 3.24.2 (IbcAlpha/IBC `fc6d917`, the archived final state).
